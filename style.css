@@ -1,0 +1,869 @@
+
+/* ========================================
+   TASKFLOW - GERENCIADOR DE TAREFAS
+   Folha de estilos principal
+   Abordagem Mobile First
+========================================= */
+
+
+/* ========================================
+   01 - VARIÁVEIS GLOBAIS
+========================================= */
+
+:root {
+    --cor-primaria: #2563EB;
+    --cor-primaria-hover: #1D4ED8;
+
+    --cor-fundo: #F5F7FA;
+    --cor-branco: #FFFFFF;
+
+    --cor-texto: #1F2937;
+    --cor-texto-secundario: #64748B;
+    --cor-borda: #E2E8F0;
+
+    --cor-pendente: #2563EB;
+    --cor-pendente-fundo: #EFF6FF;
+
+    --cor-concluida: #15803D;
+    --cor-concluida-fundo: #F0FDF4;
+
+    --cor-perigo: #DC2626;
+    --cor-perigo-hover: #B91C1C;
+
+    --cor-sucesso: #15803D;
+
+    --fonte-principal: "Inter", Arial, sans-serif;
+
+    --raio-pequeno: 6px;
+    --raio-medio: 8px;
+    --raio-grande: 12px;
+
+    --sombra-card: 0 2px 8px rgba(15, 23, 42, 0.04);
+
+    --transicao: 0.2s ease;
+}
+
+
+/* ========================================
+   02 - RESET E CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-principal);
+    line-height: 1.5;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+button,
+input,
+textarea,
+select {
+    touch-action: manipulation;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid #93C5FD;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   03 - CONTAINER PRINCIPAL
+========================================= */
+
+.app-container {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0 auto;
+
+    background-color: var(--cor-fundo);
+}
+
+.tela {
+    display: none;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: 24px 24px 32px;
+
+    padding-top: max(24px, env(safe-area-inset-top));
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+}
+
+.tela.ativa {
+    display: block;
+}
+
+
+/* ========================================
+   04 - TELA HOME
+========================================= */
+
+.home-header {
+    margin-top: 24px;
+    margin-bottom: 32px;
+}
+
+.logo {
+    color: var(--cor-primaria);
+    font-size: 28px;
+    font-weight: 700;
+
+    margin-bottom: 24px;
+}
+
+.home-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+
+    margin-bottom: 6px;
+}
+
+.home-header p {
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+}
+
+
+/* ========================================
+   05 - RESUMO DAS TAREFAS
+========================================= */
+
+.resumo-tarefas {
+    padding: 16px;
+
+    background-color: var(--cor-branco);
+    border-radius: var(--raio-grande);
+
+    box-shadow: var(--sombra-card);
+
+    margin-bottom: 24px;
+}
+
+.resumo-tarefas h3 {
+    font-size: 15px;
+    font-weight: 600;
+
+    margin-bottom: 16px;
+}
+
+.resumo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.contador {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100px;
+
+    padding: 12px 8px;
+
+    border-radius: var(--raio-medio);
+}
+
+.contador strong {
+    font-size: 32px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.contador span {
+    font-size: 12px;
+    font-weight: 500;
+
+    margin-top: 6px;
+}
+
+.contador-pendente {
+    color: var(--cor-pendente);
+    background-color: var(--cor-pendente-fundo);
+}
+
+.contador-concluida {
+    color: var(--cor-concluida);
+    background-color: var(--cor-concluida-fundo);
+}
+
+
+/* ========================================
+   06 - BOTÕES
+========================================= */
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 16px;
+
+    border: 1px solid transparent;
+    border-radius: var(--raio-medio);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: center;
+
+    transition:
+        background-color var(--transicao),
+        border-color var(--transicao),
+        transform var(--transicao);
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.btn-primario {
+    color: var(--cor-branco);
+    background-color: var(--cor-primaria);
+}
+
+.btn-secundario {
+    color: var(--cor-primaria);
+    background-color: var(--cor-branco);
+
+    border-color: var(--cor-primaria);
+}
+
+.btn-cancelar {
+    color: var(--cor-texto);
+    background-color: #F1F5F9;
+
+    border-color: var(--cor-borda);
+}
+
+.btn-perigo {
+    color: var(--cor-branco);
+    background-color: var(--cor-perigo);
+}
+
+.acoes-home {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+@media (hover: hover) {
+    .btn-primario:hover:not(:disabled) {
+        background-color: var(--cor-primaria-hover);
+    }
+
+    .btn-secundario:hover:not(:disabled) {
+        background-color: var(--cor-pendente-fundo);
+    }
+
+    .btn-cancelar:hover:not(:disabled) {
+        background-color: #E2E8F0;
+    }
+
+    .btn-perigo:hover:not(:disabled) {
+        background-color: var(--cor-perigo-hover);
+    }
+}
+
+
+/* ========================================
+   07 - CABEÇALHO DAS TELAS INTERNAS
+========================================= */
+
+.tela-header {
+    margin-bottom: 28px;
+}
+
+.btn-voltar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    min-width: 44px;
+    min-height: 44px;
+
+    padding: 0 8px 0 0;
+
+    color: var(--cor-primaria);
+    background-color: transparent;
+
+    border: none;
+
+    font-size: 26px;
+
+    margin-bottom: 8px;
+}
+
+.tela-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+
+    margin-bottom: 6px;
+}
+
+.tela-header p {
+    font-size: 14px;
+    color: var(--cor-texto-secundario);
+}
+
+
+/* ========================================
+   08 - LISTAGEM DE TAREFAS
+========================================= */
+
+.lista-tarefas {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card-tarefa {
+    padding: 16px;
+
+    background-color: var(--cor-branco);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-grande);
+
+    box-shadow: var(--sombra-card);
+}
+
+.tarefa-titulo {
+    font-size: 16px;
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+    overflow-wrap: anywhere;
+}
+
+.tarefa-descricao {
+    font-size: 14px;
+    color: var(--cor-texto-secundario);
+
+    margin-bottom: 12px;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.tarefa-data {
+    font-size: 12px;
+    color: var(--cor-texto-secundario);
+
+    margin-bottom: 12px;
+}
+
+.tarefa-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+/* ========================================
+   09 - INDICADORES DE STATUS
+========================================= */
+
+.tarefa-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 10px;
+
+    border-radius: var(--raio-pequeno);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: var(--cor-texto-secundario);
+    background-color: #F1F5F9;
+}
+
+.tarefa-status.pendente,
+.tarefa-status.status-pendente {
+    color: var(--cor-pendente);
+    background-color: var(--cor-pendente-fundo);
+}
+
+.tarefa-status.concluida,
+.tarefa-status.status-concluida {
+    color: var(--cor-concluida);
+    background-color: var(--cor-concluida-fundo);
+}
+
+
+/* ========================================
+   10 - AÇÕES DOS CARDS
+========================================= */
+
+.tarefa-acoes {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    margin-left: auto;
+}
+
+.btn-editar,
+.btn-excluir {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 44px;
+    min-height: 44px;
+
+    padding: 8px;
+
+    background-color: transparent;
+
+    border: none;
+    border-radius: var(--raio-pequeno);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: background-color var(--transicao);
+}
+
+.btn-editar {
+    color: var(--cor-primaria);
+}
+
+.btn-excluir {
+    color: var(--cor-perigo);
+}
+
+@media (hover: hover) {
+    .btn-editar:hover {
+        background-color: var(--cor-pendente-fundo);
+    }
+
+    .btn-excluir:hover {
+        background-color: #FEF2F2;
+    }
+}
+
+
+/* ========================================
+   11 - ESTADO DE LISTA VAZIA
+========================================= */
+
+.lista-vazia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 32px 20px;
+
+    background-color: var(--cor-branco);
+    border-radius: var(--raio-grande);
+
+    text-align: center;
+
+    box-shadow: var(--sombra-card);
+}
+
+.icone-lista-vazia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 80px;
+    height: 80px;
+
+    margin-bottom: 20px;
+
+    color: var(--cor-primaria);
+    background-color: var(--cor-pendente-fundo);
+
+    border-radius: 50%;
+}
+
+.lista-vazia h2 {
+    font-size: 17px;
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+.lista-vazia p {
+    font-size: 14px;
+    color: var(--cor-texto-secundario);
+
+    margin-bottom: 24px;
+}
+
+.lista-vazia .btn {
+    max-width: 220px;
+}
+
+
+/* ========================================
+   12 - FORMULÁRIOS
+========================================= */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 16px;
+
+    background-color: var(--cor-branco);
+
+    border-radius: var(--raio-grande);
+
+    box-shadow: var(--sombra-card);
+}
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.campo-formulario label {
+    font-size: 14px;
+    font-weight: 600;
+
+    color: var(--cor-texto);
+}
+
+.campo-formulario input,
+.campo-formulario textarea,
+.campo-formulario select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    padding: 12px;
+
+    color: var(--cor-texto);
+    background-color: var(--cor-branco);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-medio);
+
+    font-size: 16px;
+
+    transition:
+        border-color var(--transicao),
+        box-shadow var(--transicao);
+}
+
+.campo-formulario input::placeholder,
+.campo-formulario textarea::placeholder {
+    color: #94A3B8;
+}
+
+.campo-formulario input:focus,
+.campo-formulario textarea:focus,
+.campo-formulario select:focus {
+    outline: none;
+
+    border-color: var(--cor-primaria);
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.campo-formulario textarea {
+    min-height: 110px;
+
+    resize: vertical;
+}
+
+.campo-formulario select {
+    cursor: pointer;
+}
+
+.campo-formulario input[type="date"] {
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.formulario > .btn {
+    margin-top: 4px;
+}
+
+
+/* ========================================
+   13 - MODAL DE CONFIRMAÇÃO
+========================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+
+    width: calc(100% - 48px);
+    max-width: 360px;
+
+    max-height: calc(100dvh - 48px);
+
+    margin: auto;
+    padding: 0;
+
+    overflow-y: auto;
+
+    color: var(--cor-texto);
+    background-color: var(--cor-branco);
+
+    border: none;
+    border-radius: var(--raio-grande);
+
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-conteudo {
+    padding: 24px;
+
+    text-align: center;
+}
+
+.modal-conteudo h2 {
+    font-size: 20px;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+.modal-conteudo p {
+    font-size: 14px;
+    color: var(--cor-texto-secundario);
+
+    margin-bottom: 24px;
+}
+
+.modal-acoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+
+/* ========================================
+   14 - INDICADOR DE CARREGAMENTO
+========================================= */
+
+.carregamento {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    padding: 24px;
+
+    background-color: rgba(245, 247, 250, 0.94);
+
+    text-align: center;
+}
+
+.carregamento p {
+    color: var(--cor-texto);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.spinner {
+    width: 44px;
+    height: 44px;
+
+    border: 4px solid var(--cor-borda);
+    border-top-color: var(--cor-primaria);
+
+    border-radius: 50%;
+
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ========================================
+   15 - NOTIFICAÇÕES
+========================================= */
+
+.notificacao {
+    position: fixed;
+
+    left: 50%;
+    bottom: max(24px, env(safe-area-inset-bottom));
+
+    transform: translateX(-50%);
+
+    z-index: 1100;
+
+    display: none;
+
+    width: calc(100% - 48px);
+    max-width: 420px;
+
+    padding: 16px;
+
+    color: var(--cor-branco);
+
+    border-radius: var(--raio-medio);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.notificacao.visivel,
+.notificacao.ativa {
+    display: block;
+}
+
+.notificacao:empty {
+    display: none;
+}
+
+.notificacao-sucesso {
+    background-color: var(--cor-sucesso);
+}
+
+.notificacao-erro {
+    background-color: var(--cor-perigo);
+}
+
+
+/* ========================================
+   16 - RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 360px) {
+    .tela {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .resumo-grid {
+        gap: 8px;
+    }
+
+    .contador strong {
+        font-size: 28px;
+    }
+
+    .formulario {
+        padding: 12px;
+    }
+
+    .modal-conteudo {
+        padding: 20px;
+    }
+}
+
+@media (min-width: 768px) {
+    body {
+        background-color: #E2E8F0;
+    }
+
+    .app-container {
+        box-shadow: 0 0 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .tela {
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+}
+
+
+/* ========================================
+   17 - ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ========================================
+   FIM DA FOLHA DE ESTILOS
+========================================= */

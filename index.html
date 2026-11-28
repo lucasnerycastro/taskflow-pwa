@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#2563EB">
+
+    <meta name="description"
+        content="TaskFlow - Gerenciador de tarefas acadêmicas e pessoais.">
+
+    <meta name="apple-mobile-web-app-capable"
+        content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+        content="default">
+
+    <title>TaskFlow - Gerenciador de Tarefas</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <main id="app" class="app-container">
+
+        <!-- ========================================
+             01 - TELA HOME
+        ========================================= -->
+
+        <section id="tela-home" class="tela ativa">
+
+            <header class="home-header">
+                <h1 class="logo">TaskFlow</h1>
+                <h2>Olá, seja bem-vindo!</h2>
+
+                <p>
+                    Organize suas tarefas de forma simples e eficiente.
+                </p>
+            </header>
+
+            <section class="resumo-tarefas">
+
+                <h3>Resumo das tarefas</h3>
+
+                <div class="resumo-grid">
+
+                    <div class="contador contador-pendente">
+                        <strong id="total-pendentes">0</strong>
+                        <span>Pendentes</span>
+                    </div>
+
+                    <div class="contador contador-concluida">
+                        <strong id="total-concluidas">0</strong>
+                        <span>Concluídas</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <nav class="acoes-home" aria-label="Menu principal">
+
+                <button id="btn-minhas-tarefas"
+                    class="btn btn-primario"
+                    type="button">
+                    Minhas Tarefas
+                </button>
+
+                <button id="btn-nova-tarefa"
+                    class="btn btn-secundario"
+                    type="button">
+                    Nova Tarefa
+                </button>
+
+            </nav>
+
+        </section>
+
+
+        <!-- ========================================
+             02 - TELA MINHAS TAREFAS
+        ========================================= -->
+
+        <section id="tela-tarefas" class="tela" hidden>
+
+            <header class="tela-header">
+
+                <button id="btn-voltar-tarefas"
+                    class="btn-voltar"
+                    type="button"
+                    aria-label="Voltar para a tela inicial">
+                    &#8592;
+                </button>
+
+                <h1>Minhas Tarefas</h1>
+
+                <p>
+                    Gerencie suas atividades em um só lugar.
+                </p>
+
+            </header>
+
+            <div id="lista-tarefas"
+                class="lista-tarefas">
+            </div>
+
+            <!-- Estado de lista vazia -->
+
+            <div id="lista-vazia"
+                class="lista-vazia" hidden>
+
+                <div class="icone-lista-vazia"
+                    aria-hidden="true">
+
+                    <svg width="48" height="48"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                        <rect x="5" y="4"
+                            width="14" height="18"
+                            rx="2"/>
+
+                        <rect x="9" y="2"
+                            width="6" height="4"
+                            rx="1"/>
+
+                        <path d="M9 10h6"/>
+                        <path d="M9 14h6"/>
+                        <path d="M9 18h4"/>
+
+                    </svg>
+
+                </div>
+
+                <h2>Nenhuma tarefa cadastrada</h2>
+
+                <p>
+                    Crie uma nova tarefa para começar a
+                    organizar suas atividades.
+                </p>
+
+                <button id="btn-nova-tarefa-vazia"
+                    class="btn btn-primario"
+                    type="button">
+                    Nova Tarefa
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             03 - TELA NOVA TAREFA
+        ========================================= -->
+
+        <section id="tela-cadastro" class="tela" hidden>
+
+            <header class="tela-header">
+
+                <button id="btn-voltar-cadastro"
+                    class="btn-voltar"
+                    type="button"
+                    aria-label="Voltar">
+                    &#8592;
+                </button>
+
+                <h1>Nova Tarefa</h1>
+
+                <p>
+                    Preencha os dados para cadastrar uma atividade.
+                </p>
+
+            </header>
+
+            <form id="form-cadastro" class="formulario">
+
+                <div class="campo-formulario">
+
+                    <label for="cadastro-titulo">
+                        Título da tarefa
+                    </label>
+
+                    <input type="text"
+                        id="cadastro-titulo"
+                        name="titulo"
+                        placeholder="Estudar para a prova"
+                        maxlength="150"
+                        required>
+
+                </div>
+
+                <div class="campo-formulario">
+
+                    <label for="cadastro-descricao">
+                        Descrição
+                    </label>
+
+                    <textarea
+                        id="cadastro-descricao"
+                        name="descricao"
+                        placeholder="Descreva os detalhes da atividade..."
+                        rows="4"
+                        maxlength="1000"></textarea>
+
+                </div>
+
+                <div class="campo-formulario">
+
+                    <label for="cadastro-data">
+                        Data de conclusão
+                    </label>
+
+                    <input type="date"
+                        id="cadastro-data"
+                        name="data_conclusao"
+                        required>
+
+                </div>
+
+                <div class="campo-formulario">
+
+                    <label for="cadastro-status">
+                        Status
+                    </label>
+
+                    <select id="cadastro-status"
+                        name="status" required>
+
+                        <option value="Pendente" selected>
+                            Pendente
+                        </option>
+
+                        <option value="Concluída">
+                            Concluída
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button id="btn-salvar-tarefa"
+                    class="btn btn-primario"
+                    type="submit">
+                    Salvar Tarefa
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ========================================
+             04 - TELA EDITAR TAREFA
+        ========================================= -->
+
+        <section id="tela-edicao" class="tela" hidden>
+
+            <header class="tela-header">
+
+                <button id="btn-voltar-edicao"
+                    class="btn-voltar"
+                    type="button"
+                    aria-label="Voltar">
+                    &#8592;
+                </button>
+
+                <h1>Editar Tarefa</h1>
+
+                <p>
+                    Atualize os dados da sua atividade.
+                </p>
+
+            </header>
+
+            <form id="form-edicao" class="formulario">
+
+                <input type="hidden"
+                    id="edicao-id"
+                    name="id">
+
+                <div class="campo-formulario">
+
+                    <label for="edicao-titulo">
+                        Título da tarefa
+                    </label>
+
+                    <input type="text"
+                        id="edicao-titulo"
+                        name="titulo"
+                        maxlength="150"
+                        required>
+
+                </div>
+
+                <div class="campo-formulario">
+
+                    <label for="edicao-descricao">
+                        Descrição
+                    </label>
+
+                    <textarea
+                        id="edicao-descricao"
+                        name="descricao"
+                        rows="4"
+                        maxlength="1000"></textarea>
+
+                </div>
+
+                <div class="campo-formulario">
+
+                    <label for="edicao-data">
+                        Data de conclusão
+                    </label>
+
+                    <input type="date"
+                        id="edicao-data"
+                        name="data_conclusao"
+                        required>
+
+                </div>
+
+                <div class="campo-formulario">
+
+                    <label for="edicao-status">
+                        Status
+                    </label>
+
+                    <select id="edicao-status"
+                        name="status" required>
+
+                        <option value="Pendente">
+                            Pendente
+                        </option>
+
+                        <option value="Concluída">
+                            Concluída
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button id="btn-salvar-alteracoes"
+                    class="btn btn-primario"
+                    type="submit">
+                    Salvar Alterações
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ========================================
+             MODELO DE CARD DE TAREFA
+        ========================================= -->
+
+        <template id="template-tarefa">
+
+            <article class="card-tarefa">
+
+                <h2 class="tarefa-titulo"></h2>
+
+                <p class="tarefa-descricao"></p>
+
+                <p class="tarefa-data"></p>
+
+                <div class="tarefa-rodape">
+
+                    <span class="tarefa-status"></span>
+
+                    <div class="tarefa-acoes">
+
+                        <button class="btn-editar"
+                            type="button">
+                            Editar
+                        </button>
+
+                        <button class="btn-excluir"
+                            type="button">
+                            Excluir
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </template>
+
+
+        <!-- ========================================
+             CONFIRMAÇÃO DE EXCLUSÃO
+        ========================================= -->
+
+        <dialog id="modal-exclusao"
+            class="modal"
+            aria-labelledby="modal-titulo"
+            aria-describedby="modal-descricao">
+
+            <div class="modal-conteudo">
+
+                <h2 id="modal-titulo">
+                    Excluir Tarefa?
+                </h2>
+
+                <p id="modal-descricao">
+                    Tem certeza de que deseja excluir esta tarefa?
+                    Esta ação não poderá ser desfeita.
+                </p>
+
+                <div class="modal-acoes">
+
+                    <button id="btn-cancelar-exclusao"
+                        class="btn btn-cancelar"
+                        type="button">
+                        Cancelar
+                    </button>
+
+                    <button id="btn-confirmar-exclusao"
+                        class="btn btn-perigo"
+                        type="button">
+                        Excluir
+                    </button>
+
+                </div>
+
+            </div>
+
+        </dialog>
+
+
+        <!-- ========================================
+             INDICADOR DE CARREGAMENTO
+        ========================================= -->
+
+        <div id="carregamento"
+            class="carregamento"
+            role="status"
+            aria-live="polite"
+            hidden>
+
+            <div class="spinner"
+                aria-hidden="true"></div>
+
+            <p id="texto-carregamento">
+                Carregando...
+            </p>
+
+        </div>
+
+
+        <!-- ========================================
+             MENSAGENS DE RETORNO
+        ========================================= -->
+
+        <div id="mensagem-sucesso"
+            class="notificacao notificacao-sucesso"
+            role="status"
+            aria-live="polite">
+        </div>
+
+        <div id="mensagem-erro"
+            class="notificacao notificacao-erro"
+            role="alert">
+        </div>
+
+    </main>
+
+</body>
+
+</html>
